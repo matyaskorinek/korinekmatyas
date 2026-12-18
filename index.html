@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Matyas Korinek — selected works and projects.">
+  <title>matyas korinek</title>
+  <style>
+    :root { color-scheme: dark; --bg: #000; --fg: #fff; --muted: #a6a6a6; }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-weight: 400; -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+    main { min-height: 100vh; padding: 28px 36px 40px; }
+    .site-name {
+      display: inline-block; color: var(--fg); font: 400 12px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif;
+      letter-spacing: .01em; text-decoration: none; white-space: nowrap;
+    }
+    .works { margin-top: 57px; display: flex; flex-direction: column; align-items: flex-start; }
+    .project-link, .back {
+      color: var(--fg); font: 400 13px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
+      letter-spacing: .005em; text-decoration: none; transition: opacity .2s ease;
+    }
+    .project-link:hover, .back:hover, .site-name:hover { opacity: .58; }
+    .project-view { display: none; margin-top: 57px; max-width: 760px; }
+    .project-view:target { display: block; }
+    .project-view:target ~ .works { display: none; }
+    .project-view h1 {
+      margin: 0 0 18px; color: var(--fg); font: 400 13px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    .project-view p {
+      max-width: 440px; margin: 0; color: var(--muted);
+      font: 400 13px/1.65 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    .back { display: inline-block; margin-top: 34px; }
+    @media (max-width: 600px) {
+      main { padding: 24px 22px 32px; }
+      .site-name { font-size: 12px; }
+      .works, .project-view { margin-top: 52px; }
+      .project-link, .project-view h1, .project-view p, .back { font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="site-name" href="#home" id="home" aria-label="Matyas Korinek — home">matyas korinek</a>
+
+    <section class="project-view" id="ecstasy-zen" aria-labelledby="project-title">
+      <h1 id="project-title">ecstasy–zen (2026)</h1>
+      <p>Autorský projekt. Dokumentace a další informace budou doplněny.</p>
+      <a class="back" href="#home">← back</a>
+    </section>
+
+    <section class="works" id="works" aria-label="Selected work">
+      <a class="project-link" href="#ecstasy-zen">ecstasy–zen (2026)</a>
+    </section>
+  </main>
+  <script>
+    // Keep browser back/forward navigation and direct project links working.
+    function syncView() {
+      const detail = document.getElementById('ecstasy-zen');
+      const works = document.getElementById('works');
+      const isProject = window.location.hash === '#ecstasy-zen';
+      detail.style.display = isProject ? 'block' : 'none';
+      works.style.display = isProject ? 'none' : 'flex';
+      document.title = isProject ? 'ecstasy–zen (2026) — matyas korinek' : 'matyas korinek';
+    }
+    window.addEventListener('hashchange', syncView);
+    syncView();
+  </script>
+</body>
+</html>
