@@ -27,7 +27,7 @@
       overflow-x: hidden;
     }
 
-    /* PRVNÍ OBRAZOVKA: ČISTÁ SMYČKA VIDEA + ČERNÁ TYPOGRAFIE */
+    /* PRVNÍ OBRAZOVKA: ČISTÁ BÍLÁ + SMYČKA VIDEA BEZ PLAY BUTTONU */
     .hero-section {
       position: relative;
       width: 100%;
@@ -44,6 +44,11 @@
       object-fit: cover;
       z-index: 1;
       pointer-events: none;
+      opacity: 0; /* Skryté, dokud skutečně neběží - eliminuje ikonu Play */
+      transition: opacity 0.4s ease;
+    }
+    .fullscreen-video.is-playing {
+      opacity: 1;
     }
     video::-webkit-media-controls,
     video::-webkit-media-controls-enclosure,
@@ -54,13 +59,6 @@
       -webkit-appearance: none !important;
       opacity: 0 !important;
       visibility: hidden !important;
-    }
-
-    .video-shield {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      background: transparent;
     }
 
     /* TYPOGRAFICKÁ VRSTVA ZAROVNANÁ NAHOŘE A DOLE */
@@ -83,10 +81,9 @@
       transition: opacity 0.2s ease;
     }
     .ui-layer a:hover {
-      opacity: 0.5;
+      opacity: 0.45;
     }
 
-    /* HORNÍ ŘÁDEK */
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -115,7 +112,6 @@
       margin: 0 auto;
     }
 
-    /* SPODNÍ ŘÁDEK ZAROVNANÝ DOLE */
     .bottom-bar {
       display: flex;
       justify-content: space-between;
@@ -129,11 +125,11 @@
       gap: 24px;
     }
 
-    /* DRUHÁ OBRAZOVKA: ČISTÁ PDF ČTEČKA */
+    /* DRUHÁ OBRAZOVKA: BÍLÁ PDF ČTEČKA */
     .pdf-section {
       width: 100%;
       height: 100vh;
-      background-color: #f5f5f5;
+      background-color: #ffffff;
       color: #000000;
       display: flex;
       flex-direction: column;
@@ -144,8 +140,8 @@
       justify-content: space-between;
       align-items: baseline;
       background-color: #ffffff;
-      border-top: 1px solid #e5e5e5;
-      border-bottom: 1px solid #e5e5e5;
+      border-top: 1px solid #eeeeee;
+      border-bottom: 1px solid #eeeeee;
       font-size: 12px;
     }
     .pdf-header a {
@@ -154,7 +150,7 @@
       transition: opacity 0.2s ease;
     }
     .pdf-header a:hover {
-      opacity: 0.5;
+      opacity: 0.45;
     }
     .pdf-actions {
       display: flex;
@@ -166,6 +162,7 @@
       height: 100%;
       border: none;
       display: block;
+      background-color: #ffffff;
     }
 
     @media (max-width: 650px) {
@@ -178,12 +175,9 @@
 </head>
 <body>
 
-  <!-- 1. ČÁST: ČISTÁ SMYČKA VIDEA + ČERNÁ TYPOGRAFIE -->
+  <!-- 1. ČÁST: BÍLÉ POZADÍ + ČISTÁ SMYČKA VIDEA -->
   <section class="hero-section">
-    <video id="bgVideo" class="fullscreen-video" autoplay muted loop playsinline disablePictureInPicture disableRemotePlayback>
-      <source src="./movie.mp4" type="video/mp4">
-    </video>
-    <div class="video-shield"></div>
+    <video id="bgVideo" class="fullscreen-video" src="./movie.mp4" autoplay muted loop playsinline disablePictureInPicture disableRemotePlayback></video>
 
     <div class="ui-layer">
       <div class="top-bar">
@@ -213,7 +207,7 @@
     </div>
   </section>
 
-  <!-- 2. ČÁST: VESTAVĚNÉ PDF -->
+  <!-- 2. ČÁST: VESTAVĚNÉ PDF NA BÍLÉM POZADÍ -->
   <section id="pdf" class="pdf-section">
     <div class="pdf-header">
       <a href="index.html">← Index</a>
@@ -231,11 +225,17 @@
 
   <script>
     const v = document.getElementById('bgVideo');
-    v.removeAttribute('controls');
     v.muted = true;
+    
+    // Zobrazí video teprve ve chvíli, kdy se skutečně rozběhne (žádný zamrzlý Play button)
+    v.addEventListener('playing', () => {
+      v.classList.add('is-playing');
+    });
+
     const startLoop = () => {
       v.play().catch(() => {});
     };
+
     window.addEventListener('DOMContentLoaded', startLoop);
     window.addEventListener('touchstart', startLoop, { once: true });
     window.addEventListener('click', startLoop, { once: true });
