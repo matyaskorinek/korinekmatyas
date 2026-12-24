@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matyáš Kořínek — ecstasy - zen 2026</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-weight: 400;
+      font-style: normal;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      width: 100%;
+      background-color: #000000;
+      color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* PRVNÍ OBRAZOVKA: ČISTÉ VIDEO + TYPOGRAFIE */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .fullscreen-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      pointer-events: none;
+    }
+    video::-webkit-media-controls,
+    video::-webkit-media-controls-start-playback-button {
+      display: none !important;
+    }
+
+    .ui-layer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 24px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    a {
+      pointer-events: auto;
+      color: #ffffff;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+    a:hover {
+      opacity: 0.55;
+    }
+
+    /* HORNÍ ŘÁDEK */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      width: 100%;
+    }
+    .micro-label {
+      font-size: 11px;
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+    }
+    .center-block {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .headline-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: baseline;
+      gap: 18px;
+      margin-bottom: 10px;
+    }
+    .display-text {
+      font-size: clamp(22px, 3vw, 34px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .editorial-note {
+      font-size: 11px;
+      line-height: 1.45;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* SPODNÍ ŘÁDEK NA VIDEU */
+    .bottom-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 6px;
+    }
+    .bottom-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: baseline;
+      gap: 28px;
+    }
+    .item-group {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    /* DRUHÁ OBRAZOVKA: LISTOVACÍ KNIHA */
+    .reader-section {
+      width: 100%;
+      height: 100vh;
+      background-color: #080808;
+      display: flex;
+      flex-direction: column;
+    }
+    .reader-header {
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    .reader-frame {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    @media (max-width: 700px) {
+      .ui-layer { padding: 16px; }
+      .headline-row, .bottom-row { gap: 12px; }
+      .editorial-note { font-size: 10px; }
+      .reader-header { padding: 14px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. ČÁST: VIDEO PŘES CELOU OBRAZOVKU -->
+  <section class="hero-section">
+    <video id="bgVideo" class="fullscreen-video" autoplay muted loop playsinline disablePictureInPicture>
+      <source src="./movie.mp4" type="video/mp4">
+    </video>
+
+    <div class="ui-layer">
+      <div class="top-bar">
+        <a href="index.html" class="micro-label">← Index</a>
+
+        <div class="center-block">
+          <div class="headline-row">
+            <span class="display-text">Matyáš Kořínek</span>
+            <a href="#kniha" class="display-text">ecstasy - zen</a>
+            <span class="display-text">2026</span>
+          </div>
+          <p class="editorial-note">
+            Visual practice & editorial design by Matyáš Kořínek. (1) Independent publication ecstasy-zen, 2026, (2) graphic direction, photography & print matter.
+          </p>
+        </div>
+
+        <a href="#kniha" class="micro-label">Book ↓</a>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="bottom-row">
+          <span class="item-group">
+            <span class="micro-label">Mail —</span>
+            <a href="mailto:korinekm@centrum.cz" class="display-text">korinekm@centrum.cz</a>
+          </span>
+          <span class="item-group">
+            <span class="micro-label">Instagram —</span>
+            <a href="https://instagram.com" target="_blank" class="display-text">@korinekmaty</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ČÁST: LISTOVACÍ KNIHA (OBJEVÍ SE PO SJÍŽDĚNÍ DOLŮ NEBO KLIKNUTÍ NA "ecstasy - zen") -->
+  <section id="kniha" class="reader-section">
+    <div class="reader-header">
+      <a href="index.html" class="micro-label">← Index</a>
+      <span class="micro-label">ecstasy - zen (2026)</span>
+      <a href="https://flipbooksai.com" target="_blank" class="micro-label">Fullscreen ↗</a>
+    </div>
+    <iframe 
+      class="reader-frame"
+      src="https://flipbooksai.com" 
+      allowfullscreen="allowfullscreen">
+    </iframe>
+  </section>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const v = document.getElementById('bgVideo');
+      v.muted = true;
+      v.play().catch(() => {});
+    });
+  </script>
+
+</body>
+</html>
