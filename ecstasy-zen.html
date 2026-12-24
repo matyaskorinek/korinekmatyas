@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Matyáš Kořínek — ecstasy - zen 2026</title>
+  <title>Matyáš Kořínek     ecstasy-zen 2026</title>
   <link href="https://googleapis.com" rel="stylesheet">
+  <script src="https://cloudflare.com"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 400; }
     html { scroll-behavior: smooth; }
@@ -21,14 +22,14 @@
     .note { font-size: 11px; line-height: 1.45; }
     .bottom { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; }
     .links { display: flex; gap: 24px; }
-    .book { width: 100%; height: 100vh; display: flex; flex-direction: column; background: #fff; color: #000; }
-    .book-bar { padding: 16px 28px; display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #eee; border-bottom: 1px solid #eee; font-size: 12px; }
+    .book { width: 100%; min-height: 100vh; background: #fff; color: #000; }
+    .book-bar { position: sticky; top: 0; z-index: 10; padding: 16px 28px; display: flex; justify-content: space-between; align-items: baseline; background: rgba(255,255,255,0.95); border-top: 1px solid #eee; border-bottom: 1px solid #eee; font-size: 12px; }
     .book-bar a { color: #000; text-decoration: none; }
     .book-bar a:hover { opacity: 0.45; }
-    object { flex: 1; width: 100%; height: 100%; display: block; border: none; }
-    .fallback { padding: 40px; text-align: center; font-size: 12px; }
-    .fallback a { color: #000; text-decoration: underline; }
-    @media (max-width: 650px) { .ui { padding: 16px; } .bottom { flex-direction: column; align-items: center; gap: 8px; } .book-bar { padding: 14px 16px; } }
+    #pdf-pages { max-width: 900px; margin: 0 auto; padding: 40px 20px 80px; display: flex; flex-direction: column; gap: 32px; align-items: center; }
+    #pdf-pages canvas { width: 100%; height: auto; display: block; box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+    #status { font-size: 11px; color: #666; padding: 40px 0; }
+    @media (max-width: 650px) { .ui { padding: 16px; } .bottom { flex-direction: column; align-items: center; gap: 8px; } .book-bar { padding: 14px 16px; } #pdf-pages { padding: 24px 12px; gap: 16px; } }
   </style>
 </head>
 <body>
@@ -66,9 +67,9 @@
         <a href="./ecstasy-zen.pdf" download>Stáhnout ↓</a>
       </div>
     </div>
-    <object data="./ecstasy-zen.pdf#view=FitH&toolbar=0&navpanes=0" type="application/pdf">
-      <div class="fallback">Prohlížeč nepodporuje přímé zobrazení PDF. <a href="./ecstasy-zen.pdf" target="_blank">Otevřít publikaci ecstasy-zen.pdf ↗</a></div>
-    </object>
+    <div id="pdf-pages">
+      <div id="status">Načítání publikace…</div>
+    </div>
   </section>
 
   <script>
@@ -78,6 +79,25 @@
     window.addEventListener('DOMContentLoaded', play);
     window.addEventListener('click', play, { once: true });
     window.addEventListener('touchstart', play, { once: true });
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cloudflare.com';
+    const container = document.getElementById('pdf-pages');
+    const status = document.getElementById('status');
+
+    pdfjsLib.getDocument('./ecstasy-zen.pdf').promise.then(async pdf => {
+      status.remove();
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const viewport = page.getViewport({ scale: 1.8 });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        container.appendChild(canvas);
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+      }
+    }).catch(() => {
+      status.textContent = 'Nepodařilo se načíst PDF.';
+    });
   </script>
 </body>
 </html>
