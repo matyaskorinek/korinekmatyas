@@ -4,52 +4,64 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ecstasy-zen (2026) — Matyáš Kořínek</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body, html {
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-weight: 400;
+      font-style: normal;
+    }
+    html, body {
       width: 100%;
       height: 100%;
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      background-color: #0a0a0a;
+      background-color: #000000;
       color: #ffffff;
       display: flex;
       flex-direction: column;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* MINIMALISTICKÁ HORNÍ LIŠTA */
+    /* HORNÍ LIŠTA VE STEJNÉM STYLU JAKO ÚVOD */
     header {
-      padding: 18px 32px;
+      padding: 20px 32px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      border-bottom: 1px solid #1c1c1c;
-      font-size: 12px;
+      border-bottom: 1px solid #1a1a1a;
     }
-    header a {
+    a {
       color: #ffffff;
       text-decoration: none;
-      transition: opacity 0.2s;
+      transition: opacity 0.2s ease;
     }
-    header a:hover {
-      opacity: 0.6;
+    a:hover {
+      opacity: 0.55;
     }
-    .book-title {
-      font-size: 16px;
-      font-weight: 500;
-      letter-spacing: -0.01em;
+    .micro-label {
+      font-size: 11px;
+      letter-spacing: 0.01em;
     }
-    .micro {
-      font-size: 10px;
-      color: #888888;
-      margin-right: 6px;
+    .center-title {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .display-title {
+      font-size: 20px;
+      letter-spacing: -0.02em;
     }
 
-    /* PROSTOR PRO FLIPBOOK */
+    /* ČTEČKA PŘES ZBYTEK OBRAZOVKY */
     main {
       flex: 1;
       width: 100%;
       height: 100%;
+      position: relative;
     }
     iframe {
       width: 100%;
@@ -66,12 +78,12 @@
 <body>
 
   <header>
-    <a href="index.html">← Index</a>
-    <div>
-      <span class="micro">Book —</span>
-      <span class="book-title">ecstasy-zen</span>
+    <a href="index.html" class="micro-label">← Index (1)</a>
+    <div class="center-title">
+      <span class="micro-label">Book</span>
+      <span class="display-title">ecstasy-zen</span>
     </div>
-    <div><span class="micro">Year</span>2026</div>
+    <a href="https://flipbooksai.com" target="_blank" class="micro-label">Fullscreen ↗ (2026)</a>
   </header>
 
   <main>
