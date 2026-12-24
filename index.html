@@ -1,78 +1,197 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="cs">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#000000">
-  <meta name="description" content="Matyas Korinek — selected works and projects.">
-  <title>matyas korinek</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matyáš Kořínek — Portfolio</title>
   <style>
-    :root { color-scheme: dark; --bg: #000; --fg: #fff; --muted: #a6a6a6; }
-    * { box-sizing: border-box; }
-    html { min-height: 100%; background: var(--bg); scroll-behavior: smooth; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg);
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      font-weight: 400; -webkit-font-smoothing: antialiased;
-      text-rendering: geometricPrecision;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #0e0e10;
+      color: #f4f4f5;
+      line-height: 1.6;
+      padding: 0 24px;
     }
-    main { min-height: 100vh; padding: 28px 36px 40px; }
-    .site-name {
-      display: inline-block; color: var(--fg); font: 400 12px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif;
-      letter-spacing: .01em; text-decoration: none; white-space: nowrap;
+
+    /* HORNÍ NAVIGACE */
+    header {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1f1f23;
     }
-    .works { margin-top: 57px; display: flex; flex-direction: column; align-items: flex-start; }
-    .project-link, .back {
-      color: var(--fg); font: 400 13px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
-      letter-spacing: .005em; text-decoration: none; transition: opacity .2s ease;
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
     }
-    .project-link:hover, .back:hover, .site-name:hover { opacity: .58; }
-    .project-view { display: none; margin-top: 57px; max-width: 760px; }
-    .project-view:target { display: block; }
-    .project-view:target ~ .works { display: none; }
-    .project-view h1 {
-      margin: 0 0 18px; color: var(--fg); font: 400 13px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    nav a {
+      color: #a1a1aa;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 0.95rem;
+      transition: color 0.2s;
     }
-    .project-view p {
-      max-width: 440px; margin: 0; color: var(--muted);
-      font: 400 13px/1.65 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    nav a:hover { color: #ffffff; }
+
+    /* ÚVODNÍ SEKCE */
+    .intro {
+      max-width: 1100px;
+      margin: 80px auto 60px;
     }
-    .back { display: inline-block; margin-top: 34px; }
-    @media (max-width: 600px) {
-      main { padding: 24px 22px 32px; }
-      .site-name { font-size: 12px; }
-      .works, .project-view { margin-top: 52px; }
-      .project-link, .project-view h1, .project-view p, .back { font-size: 13px; }
+    .intro h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+    .intro p {
+      font-size: 1.2rem;
+      color: #a1a1aa;
+      max-width: 600px;
+    }
+
+    /* PROJEKTY / KOLONKA NA KNIHU */
+    .projects-section {
+      max-width: 1100px;
+      margin: 0 auto 100px;
+    }
+    .section-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #71717a;
+      margin-bottom: 24px;
+    }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+    }
+
+    /* KARTA PROJEKTU (PROKLIK NA KNIHU) */
+    .project-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: #16161a;
+      border: 1px solid #27272a;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: #52525b;
+    }
+    .card-preview {
+      width: 100%;
+      height: 260px;
+      background: #1e1e24;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-preview video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+    }
+    .card-body {
+      padding: 24px;
+    }
+    .card-tag {
+      font-size: 0.8rem;
+      color: #a1a1aa;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    .card-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .card-desc {
+      color: #a1a1aa;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+    .card-link-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    /* PATIČKA */
+    footer {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 0;
+      border-top: 1px solid #1f1f23;
+      display: flex;
+      justify-content: space-between;
+      color: #71717a;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 650px) {
+      .intro h1 { font-size: 2.4rem; }
+      footer { flex-direction: column; gap: 12px; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <a class="site-name" href="#home" id="home" aria-label="Matyas Korinek — home">matyas korinek</a>
 
-    <section class="project-view" id="ecstasy-zen" aria-labelledby="project-title">
-      <h1 id="project-title">ecstasy–zen (2026)</h1>
-      <p>Autorský projekt. Dokumentace a další informace budou doplněny.</p>
-      <a class="back" href="#home">← back</a>
+  <header>
+    <div class="logo">Matyáš Kořínek</div>
+    <nav>
+      <a href="#projekty">Projekty</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Art, Graphic Design & Visual Projects.</h1>
+      <p>Osobní portfolio zaměřené na knižní design, vizuální tvorbu a autorské publikace.</p>
     </section>
 
-    <section class="works" id="works" aria-label="Selected work">
-      <a class="project-link" href="#ecstasy-zen">ecstasy–zen (2026)</a>
+    <section id="projekty" class="projects-section">
+      <div class="section-label">Vybrané práce</div>
+      
+      <div class="project-grid">
+        <!-- KOLONKA NA KNIHU (ODKAZUJE NA burn-out.html) -->
+        <a href="burn-out.html" class="project-card">
+          <div class="card-preview">
+            <video autoplay muted loop playsinline>
+              <source src="movie.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="card-body">
+            <div class="card-tag">Publikace • 50 stran • 2023</div>
+            <h2 class="card-title">BURN OUT (2023)</h2>
+            <p class="card-desc">Autorská kniha. Klikni pro zobrazení videa a interaktivního listování celou publikací.</p>
+            <span class="card-link-text">Otevřít knihu →</span>
+          </div>
+        </a>
+      </div>
     </section>
   </main>
-  <script>
-    // Keep browser back/forward navigation and direct project links working.
-    function syncView() {
-      const detail = document.getElementById('ecstasy-zen');
-      const works = document.getElementById('works');
-      const isProject = window.location.hash === '#ecstasy-zen';
-      detail.style.display = isProject ? 'block' : 'none';
-      works.style.display = isProject ? 'none' : 'flex';
-      document.title = isProject ? 'ecstasy–zen (2026) — matyas korinek' : 'matyas korinek';
-    }
-    window.addEventListener('hashchange', syncView);
-    syncView();
-  </script>
+
+  <footer id="kontakt">
+    <div>© 2026 Matyáš Kořínek</div>
+    <div>kontakt@email.cz</div>
+  </footer>
+
 </body>
 </html>
