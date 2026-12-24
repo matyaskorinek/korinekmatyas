@@ -32,13 +32,13 @@
       overflow-x: hidden;
     }
 
-    /* 1. OBRAZOVKA: BÍLÉ POZADÍ + SMYČKA VIDEA BEZ PLAY BUTTONU */
+    /* 1. OBRAZOVKA: VIDEO SMYČKA + BÍLÝ TEXT */
     .hero-section {
       position: relative;
       width: 100%;
       height: 100vh;
       overflow: hidden;
-      background-color: #ffffff;
+      background-color: #000000;
     }
     .fullscreen-video {
       position: absolute;
@@ -66,6 +66,7 @@
       visibility: hidden !important;
     }
 
+    /* BÍLÁ TYPOGRAFICKÁ VRSTVA ZAROVNANÁ NAHOŘE A DOLE */
     .ui-layer {
       position: relative;
       z-index: 3;
@@ -76,16 +77,16 @@
       flex-direction: column;
       justify-content: space-between;
       pointer-events: none;
-      color: #000000;
+      color: #ffffff;
     }
     .ui-layer a {
       pointer-events: auto;
-      color: #000000;
+      color: #ffffff;
       text-decoration: none;
       transition: opacity 0.2s ease;
     }
     .ui-layer a:hover {
-      opacity: 0.45;
+      opacity: 0.55;
     }
 
     .top-bar {
@@ -129,7 +130,7 @@
       gap: 24px;
     }
 
-    /* 2. OBRAZOVKA: MINIMALISTICKÁ LISTOVACÍ KNIHA Z PDF */
+    /* 2. OBRAZOVKA: BÍLÁ LISTOVACÍ KNIHA Z PDF */
     .book-section {
       width: 100%;
       min-height: 100vh;
@@ -138,7 +139,6 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border-top: 1px solid #eeeeee;
     }
     .book-header {
       padding: 16px 28px;
@@ -175,7 +175,7 @@
     }
     .page-canvas {
       background-color: #ffffff;
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
     }
 
     .book-footer {
@@ -201,7 +201,7 @@
 </head>
 <body>
 
-  <!-- 1. ČÁST: VIDEO SMYČKA -->
+  <!-- 1. ČÁST: VIDEO SMYČKA + BÍLÝ TEXT -->
   <section class="hero-section">
     <video id="bgVideo" class="fullscreen-video" src="./movie.mp4" autoplay muted loop playsinline disablePictureInPicture disableRemotePlayback></video>
 
@@ -335,4 +335,13 @@
         document.getElementById('next-btn').addEventListener('click', () => pageFlip.flipNext());
 
         document.addEventListener('keydown', (e) => {
-          if (e.key === 'ArrowLeft') pageFlip.flipPrev();
+          if (e.key === 'ArrowLeft') pageFlip.flipPrev();if (e.key === 'ArrowRight') pageFlip.flipNext();
+});
+pageFlip.on('flip', (e) => {
+document.getElementById('page-indicator').textContent = Strana ${e.data + 1} / ${totalPages};
+});
+} catch (err) {
+statusEl.innerHTML = 'Soubor ecstasy-zen.pdf se nepodařilo načíst. Otevřít PDF přímo ↗';
+}
+}
+initFlipbook();
